@@ -1,0 +1,147 @@
+import { useState, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
+import { WorkoutCard } from "@/components/workout-card";
+import { EmptyState } from "@/components/empty-state";
+import { Search, Dumbbell, Filter } from "lucide-react";
+import type { Workout } from "@shared/schema";
+
+const categories = ["All", "Strength", "Cardio", "HIIT", "Flexibility"];
+const difficulties = ["All", "Beginner", "Intermediate", "Advanced"];
+
+export default function WorkoutsPage() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [selectedDifficulty, setSelectedDifficulty] = useState("All");
+
+  const { data: workouts = [], isLoading } = useQuery<Workout[]>({
+    queryKey: ["/api/workouts"],
+  });
+
+  const filteredWorkouts = useMemo(() => {
+    return workouts.filter((workout) => {
+      const matchesSearch =
+        workout.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        workout.description?.toLowerCase().includes(searchQuery.toLowerCase());
+      
+      const matchesCategory =
+        selectedCategory === "All" ||
+        workout.category.toLowerCase() === selectedCategory.toLowerCase();
+      
+      const matchesDifficulty =
+        selectedDifficulty === "All" ||
+        workout.difficulty.toLowerCase() === selectedDifficulty.toLowerCase();
+      
+      return matchesSearch && matchesCategory && matchesDifficulty;
+    });
+  }, [workouts, searchQuery, selectedCategory, selectedDifficulty]);
+
+  return (
+    <div className="min-h-screen" data-testid="page-workouts">
+      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
+        <div className="max-w-6xl mx-auto px-4 md:px-8 py-4 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h1 className="text-3xl font-bold">Workouts</h1>
+              <p className="text-muted-foreground">
+                {filteredWorkouts.length} workout{filteredWorkouts.length !== 1 ? "s" : ""} available
+              </p>
+            </div>
+            <div className="relative w-full md:w-80">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                type="search"
+                placeholder="Search workouts..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10"
+                data-testid="input-search-workouts"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4 md:mx-0 md:px-0">
+              {categories.map((category) => (
+                <Button
+                  key={category}
+                  variant={selectedCategory === category ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => setSelectedCategory(category)}
+                  className="shrink-0"
+                  data-testid={`button-category-${category.toLowerCase()}`}
+                >
+                  {category}
+                </Button>
+              ))}
+            </div>
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4 md:mx-0 md:px-0">
+              <span className="text-sm text-muted-foreground shrink-0 flex items-center gap-1">
+                <Filter className="h-4 w-4" />
+                Difficulty:
+              </span>
+              {difficulties.map((difficulty) => (
+                <Badge
+                  key={difficulty}
+                  variant={selectedDifficulty === difficulty ? "default" : "outline"}
+                  className="cursor-pointer shrink-0"
+                  onClick={() => setSelectedDifficulty(difficulty)}
+                  data-testid={`badge-difficulty-${difficulty.toLowerCase()}`}
+                >
+                  {difficulty}
+                </Badge>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-4 md:px-8 py-8">
+        {isLoading ? (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <WorkoutCardSkeleton key={i} />
+            ))}
+          </div>
+        ) : filteredWorkouts.length > 0 ? (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredWorkouts.map((workout) => (
+              <WorkoutCard key={workout.id} workout={workout} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState
+            icon={Dumbbell}
+            title="No workouts found"
+            description={
+              searchQuery || selectedCategory !== "All" || selectedDifficulty !== "All"
+                ? "Try adjusting your filters or search query"
+                : "Check back later for new workouts"
+            }
+            testId="empty-workouts"
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+
+function WorkoutCardSkeleton() {
+  return (
+    <div className="rounded-lg border bg-card">
+      <Skeleton className="aspect-video rounded-t-lg" />
+      <div className="p-4 space-y-3">
+        <Skeleton className="h-6 w-3/4" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-2/3" />
+        <div className="flex items-center justify-between">
+          <Skeleton className="h-6 w-20" />
+          <Skeleton className="h-9 w-24" />
+        </div>
+      </div>
+    </div>
+  );
+}
