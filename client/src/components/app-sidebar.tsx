@@ -11,7 +11,10 @@ import {
   SidebarMenuItem,
   SidebarFooter,
 } from "@/components/ui/sidebar";
-import { User, Dumbbell, UtensilsCrossed, TrendingUp, Activity } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { User, Dumbbell, UtensilsCrossed, TrendingUp, Activity, ShieldCheck, LogOut } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 
 const menuItems = [
   {
@@ -38,6 +41,7 @@ const menuItems = [
 
 export function AppSidebar() {
   const [location] = useLocation();
+  const { user } = useAuth();
 
   return (
     <Sidebar>
@@ -67,7 +71,7 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={isActive}
-                      data-testid={`link-nav-${item.title.toLowerCase()}`}
+                      data-testid={`link-nav-${item.title.toLowerCase().replace(' ', '-')}`}
                     >
                       <Link href={item.url}>
                         <item.icon className="h-5 w-5" />
@@ -80,11 +84,57 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+
+        {user?.role === "admin" && (
+          <SidebarGroup>
+            <SidebarGroupLabel>Administration</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    asChild
+                    isActive={location === "/admin"}
+                    data-testid="link-nav-admin"
+                  >
+                    <Link href="/admin">
+                      <ShieldCheck className="h-5 w-5" />
+                      <span>Admin Dashboard</span>
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
       </SidebarContent>
-      <SidebarFooter className="p-4">
-        <div className="text-xs text-muted-foreground text-center">
-          FitTrack Pro v1.0
-        </div>
+      <SidebarFooter className="p-4 space-y-4">
+        {user && (
+          <div className="flex items-center gap-3 p-2 rounded-lg bg-sidebar-accent">
+            <Avatar className="h-9 w-9">
+              <AvatarImage src={user.profileImageUrl || undefined} />
+              <AvatarFallback>
+                {(user.firstName?.[0] || "") + (user.lastName?.[0] || "") || "U"}
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex-1 overflow-hidden">
+              <p className="text-sm font-medium truncate">
+                {user.firstName} {user.lastName}
+              </p>
+              <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+            </div>
+          </div>
+        )}
+        <Button
+          variant="outline"
+          className="w-full"
+          asChild
+          data-testid="button-logout"
+        >
+          <a href="/api/logout">
+            <LogOut className="h-4 w-4 mr-2" />
+            Sign Out
+          </a>
+        </Button>
       </SidebarFooter>
     </Sidebar>
   );

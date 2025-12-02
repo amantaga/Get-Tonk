@@ -89,14 +89,14 @@ export default function ProfilePage() {
       <div className="max-w-6xl mx-auto px-4 md:px-8 -mt-20 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end gap-4 mb-8">
           <Avatar className="h-32 w-32 border-4 border-background shadow-lg">
-            <AvatarImage src={user?.avatar || undefined} />
+            <AvatarImage src={user?.profileImageUrl || undefined} />
             <AvatarFallback className="text-3xl font-bold bg-primary text-primary-foreground">
-              {user?.name?.charAt(0) || "U"}
+              {user?.firstName?.charAt(0) || user?.email?.charAt(0) || "U"}
             </AvatarFallback>
           </Avatar>
           <div className="flex-1">
             <h1 className="text-3xl md:text-4xl font-bold" data-testid="text-user-name">
-              {user?.name || "Welcome"}
+              {user?.firstName ? `${user.firstName} ${user.lastName || ""}`.trim() : user?.email || "Welcome"}
             </h1>
             {user?.goal && (
               <p className="text-lg text-muted-foreground flex items-center gap-2 mt-1">
