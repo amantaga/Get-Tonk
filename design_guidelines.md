@@ -1,5 +1,20 @@
 # Fitness Trainer App Design Guidelines
 
+## Color Palette
+**Primary Color:** #26267a (Dark blue/purple) - Used for main buttons, headers, and key actions
+**Accent Color:** #fffc75 (Bright yellow) - Used for highlights, badges, and secondary elements
+
+### Light Mode
+- Primary: Deep blue-purple for authority and professionalism
+- Accent: Bright yellow for energy and calls to attention
+- Text on primary: White
+- Text on accent: Dark blue-purple
+
+### Dark Mode
+- Primary: Slightly lighter blue-purple for visibility
+- Accent: Muted yellow for balance
+- Maintains strong contrast and readability
+
 ## Design Approach
 **Reference-Based:** Drawing inspiration from Nike Training Club (bold typography, athletic energy), Strong app (clean workout tracking), and Strava (progress visualization). Emphasize motivation through bold visuals while maintaining functional clarity for data entry.
 
