@@ -1,90 +1,107 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Dumbbell, TrendingUp, Utensils, Users } from "lucide-react";
+import { Dumbbell, TrendingUp, Utensils, Users, ArrowRight } from "lucide-react";
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
+    <div className="min-h-screen bg-primary">
       <header className="flex items-center justify-between p-6 max-w-7xl mx-auto">
         <div className="flex items-center gap-2">
-          <Dumbbell className="h-8 w-8 text-primary" />
-          <span className="text-2xl font-bold tracking-tight">FitTrack Pro</span>
+          <Dumbbell className="h-8 w-8 text-accent" />
+          <span className="text-2xl font-bold tracking-tight text-white">FitTrack Pro</span>
         </div>
-        <Button asChild data-testid="button-login">
-          <a href="/api/login">Sign In with Google</a>
+        <Button 
+          asChild 
+          variant="outline" 
+          className="border-accent text-accent hover:bg-accent hover:text-primary font-semibold"
+          data-testid="button-login"
+        >
+          <a href="/api/login">Sign In</a>
         </Button>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 py-16">
-        <section className="text-center mb-20">
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6">
-            Transform Your
-            <span className="text-primary block">Fitness Journey</span>
+      <main className="max-w-7xl mx-auto px-6">
+        <section className="py-24 md:py-32">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-accent leading-tight">
+            No hype.
           </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-            Track workouts, monitor progress, and reach your goals with FitTrack Pro. 
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-white leading-tight mb-8">
+            Tried and Tested.
+          </h1>
+          <p className="text-xl md:text-2xl text-white/80 max-w-2xl mb-12">
+            Track workouts, monitor progress, and reach your goals. 
             Your personal fitness companion designed to help you succeed.
           </p>
-          <Button size="lg" asChild className="text-lg px-8 py-6" data-testid="button-get-started">
-            <a href="/api/login">Get Started Free</a>
+          <Button 
+            size="lg" 
+            asChild 
+            className="bg-accent text-primary hover:bg-accent/90 text-lg px-8 py-6 font-bold"
+            data-testid="button-get-started"
+          >
+            <a href="/api/login" className="flex items-center gap-2">
+              Get Started <ArrowRight className="h-5 w-5" />
+            </a>
           </Button>
         </section>
 
-        <section className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-          <Card className="hover-elevate">
-            <CardContent className="pt-6">
-              <Dumbbell className="h-12 w-12 text-primary mb-4" />
-              <h3 className="text-xl font-bold mb-2">Track Workouts</h3>
-              <p className="text-muted-foreground">
+        <section className="py-16 border-t border-white/10">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">How It Works</h2>
+          <p className="text-white/60 mb-12 text-lg">Simple steps to transform your fitness journey.</p>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="group">
+              <div className="text-accent text-6xl font-bold mb-4">01</div>
+              <h3 className="text-xl font-bold text-white mb-3">Track Workouts</h3>
+              <p className="text-white/70">
                 Log weights, reps, and sets for every exercise. See your strength gains over time.
               </p>
-            </CardContent>
-          </Card>
+            </div>
 
-          <Card className="hover-elevate">
-            <CardContent className="pt-6">
-              <TrendingUp className="h-12 w-12 text-primary mb-4" />
-              <h3 className="text-xl font-bold mb-2">Monitor Progress</h3>
-              <p className="text-muted-foreground">
+            <div className="group">
+              <div className="text-accent text-6xl font-bold mb-4">02</div>
+              <h3 className="text-xl font-bold text-white mb-3">Monitor Progress</h3>
+              <p className="text-white/70">
                 Track body measurements, weight, and progress photos to visualize your transformation.
               </p>
-            </CardContent>
-          </Card>
+            </div>
 
-          <Card className="hover-elevate">
-            <CardContent className="pt-6">
-              <Utensils className="h-12 w-12 text-primary mb-4" />
-              <h3 className="text-xl font-bold mb-2">Meal Planning</h3>
-              <p className="text-muted-foreground">
+            <div className="group">
+              <div className="text-accent text-6xl font-bold mb-4">03</div>
+              <h3 className="text-xl font-bold text-white mb-3">Meal Planning</h3>
+              <p className="text-white/70">
                 Create custom meal plans with macro tracking to fuel your fitness goals.
               </p>
-            </CardContent>
-          </Card>
+            </div>
 
-          <Card className="hover-elevate">
-            <CardContent className="pt-6">
-              <Users className="h-12 w-12 text-primary mb-4" />
-              <h3 className="text-xl font-bold mb-2">Trainer Support</h3>
-              <p className="text-muted-foreground">
+            <div className="group">
+              <div className="text-accent text-6xl font-bold mb-4">04</div>
+              <h3 className="text-xl font-bold text-white mb-3">Get Results</h3>
+              <p className="text-white/70">
                 Connect with trainers who can view your progress and guide your journey.
               </p>
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         </section>
 
-        <section className="text-center bg-card rounded-xl p-12 border">
-          <h2 className="text-3xl font-bold mb-4">Ready to Start?</h2>
-          <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-            Join thousands of users who are transforming their bodies with FitTrack Pro.
+        <section className="py-24 text-center border-t border-white/10">
+          <h2 className="text-4xl md:text-5xl font-bold text-accent mb-6">Ready to Start?</h2>
+          <p className="text-white/70 mb-10 max-w-xl mx-auto text-lg">
+            Join users who are transforming their bodies with FitTrack Pro.
             Sign up for free and start your fitness journey today.
           </p>
-          <Button size="lg" asChild data-testid="button-sign-up">
-            <a href="/api/login">Create Free Account</a>
+          <Button 
+            size="lg" 
+            asChild 
+            className="bg-accent text-primary hover:bg-accent/90 text-lg px-10 py-6 font-bold"
+            data-testid="button-sign-up"
+          >
+            <a href="/api/login" className="flex items-center gap-2">
+              Create Free Account <ArrowRight className="h-5 w-5" />
+            </a>
           </Button>
         </section>
       </main>
 
-      <footer className="border-t mt-20 py-8 text-center text-muted-foreground">
+      <footer className="border-t border-white/10 py-8 text-center text-white/50">
         <p>&copy; 2024 FitTrack Pro. All rights reserved.</p>
       </footer>
     </div>

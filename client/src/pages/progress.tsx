@@ -62,15 +62,15 @@ export default function ProgressPage() {
 
   return (
     <div className="min-h-screen" data-testid="page-progress">
-      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
-        <div className="max-w-4xl mx-auto px-4 md:px-8 py-4">
-          <h1 className="text-3xl font-bold">Progress</h1>
-          <p className="text-muted-foreground">Track your fitness journey</p>
+      <div className="bg-primary">
+        <div className="max-w-4xl mx-auto px-4 md:px-8 py-12">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-accent mb-2">Progress</h1>
+          <p className="text-white/70 text-lg">Track your fitness journey</p>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 md:px-8 py-8 space-y-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 -mt-8">
           <StatCard
             label="This Week"
             value={thisWeekSessions.length}
@@ -98,7 +98,7 @@ export default function ProgressPage() {
           />
         </div>
 
-        <Card>
+        <Card className="border-primary/20">
           <CardHeader className="pb-2">
             <CardTitle className="text-lg flex items-center gap-2">
               <TrendingUp className="h-5 w-5 text-primary" />
@@ -117,11 +117,11 @@ export default function ProgressPage() {
                 {sessions.map((session) => (
                   <Link key={session.id} href={`/workouts/${session.workoutId}`}>
                     <div
-                      className="flex items-center gap-4 p-4 rounded-lg bg-muted/50 hover-elevate cursor-pointer"
+                      className="flex items-center gap-4 p-4 rounded-lg bg-primary/5 hover-elevate cursor-pointer"
                       data-testid={`session-${session.id}`}
                     >
-                      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                        <Dumbbell className="h-6 w-6 text-primary" />
+                      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary">
+                        <Dumbbell className="h-6 w-6 text-white" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
@@ -129,7 +129,7 @@ export default function ProgressPage() {
                             {getWorkoutName(session.workoutId)}
                           </p>
                           {session.status === "completed" ? (
-                            <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
+                            <CheckCircle2 className="h-4 w-4 text-accent shrink-0" />
                           ) : (
                             <XCircle className="h-4 w-4 text-muted-foreground shrink-0" />
                           )}
@@ -141,6 +141,7 @@ export default function ProgressPage() {
                       <div className="text-right shrink-0">
                         <Badge
                           variant={session.status === "completed" ? "default" : "secondary"}
+                          className={session.status === "completed" ? "bg-accent text-primary" : ""}
                         >
                           {session.status === "completed" ? "Completed" : "In Progress"}
                         </Badge>

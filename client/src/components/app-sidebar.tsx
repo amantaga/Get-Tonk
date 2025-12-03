@@ -44,23 +44,23 @@ export function AppSidebar() {
   const { user } = useAuth();
 
   return (
-    <Sidebar>
+    <Sidebar className="bg-primary border-primary">
       <SidebarHeader className="p-4">
         <Link href="/" data-testid="link-home">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
-              <Activity className="h-6 w-6 text-primary-foreground" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent">
+              <Activity className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight">FitTrack</h1>
-              <p className="text-xs text-muted-foreground">Personal Trainer</p>
+              <h1 className="text-xl font-bold tracking-tight text-white">FitTrack</h1>
+              <p className="text-xs text-white/60">Personal Trainer</p>
             </div>
           </div>
         </Link>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Navigation</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-accent/70 uppercase tracking-wider text-xs font-semibold">Navigation</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {menuItems.map((item) => {
@@ -71,6 +71,7 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={isActive}
+                      className={`text-white/80 hover:text-white hover:bg-white/10 ${isActive ? 'bg-accent text-primary font-semibold hover:bg-accent hover:text-primary' : ''}`}
                       data-testid={`link-nav-${item.title.toLowerCase().replace(' ', '-')}`}
                     >
                       <Link href={item.url}>
@@ -87,13 +88,14 @@ export function AppSidebar() {
 
         {user?.role === "admin" && (
           <SidebarGroup>
-            <SidebarGroupLabel>Administration</SidebarGroupLabel>
+            <SidebarGroupLabel className="text-accent/70 uppercase tracking-wider text-xs font-semibold">Administration</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
                 <SidebarMenuItem>
                   <SidebarMenuButton
                     asChild
                     isActive={location === "/admin"}
+                    className={`text-white/80 hover:text-white hover:bg-white/10 ${location === "/admin" ? 'bg-accent text-primary font-semibold hover:bg-accent hover:text-primary' : ''}`}
                     data-testid="link-nav-admin"
                   >
                     <Link href="/admin">
@@ -109,24 +111,24 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter className="p-4 space-y-4">
         {user && (
-          <div className="flex items-center gap-3 p-2 rounded-lg bg-sidebar-accent">
-            <Avatar className="h-9 w-9">
+          <div className="flex items-center gap-3 p-3 rounded-lg bg-accent/10 border border-accent/30">
+            <Avatar className="h-9 w-9 border-2 border-accent">
               <AvatarImage src={user.profileImageUrl || undefined} />
-              <AvatarFallback>
+              <AvatarFallback className="bg-accent text-primary font-bold">
                 {(user.firstName?.[0] || "") + (user.lastName?.[0] || "") || "U"}
               </AvatarFallback>
             </Avatar>
             <div className="flex-1 overflow-hidden">
-              <p className="text-sm font-medium truncate">
+              <p className="text-sm font-semibold text-accent truncate">
                 {user.firstName} {user.lastName}
               </p>
-              <p className="text-xs text-muted-foreground truncate">{user.email}</p>
+              <p className="text-xs text-white/70 truncate">{user.email}</p>
             </div>
           </div>
         )}
         <Button
           variant="outline"
-          className="w-full"
+          className="w-full border-white/30 text-white hover:bg-white/10 hover:text-white"
           asChild
           data-testid="button-logout"
         >

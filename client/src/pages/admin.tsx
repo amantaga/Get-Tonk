@@ -56,14 +56,21 @@ export default function AdminPage() {
 
   if (authLoading || isLoading) {
     return (
-      <div className="p-6 space-y-6" data-testid="page-admin-loading">
-        <Skeleton className="h-10 w-64" />
-        <div className="grid md:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((i) => (
-            <Skeleton key={i} className="h-32" />
-          ))}
+      <div className="min-h-screen" data-testid="page-admin-loading">
+        <div className="bg-primary py-12">
+          <div className="max-w-6xl mx-auto px-4 md:px-8">
+            <Skeleton className="h-10 w-64 bg-white/20" />
+            <Skeleton className="h-6 w-48 mt-2 bg-white/20" />
+          </div>
         </div>
-        <Skeleton className="h-96" />
+        <div className="max-w-6xl mx-auto px-4 md:px-8 py-8 space-y-6">
+          <div className="grid md:grid-cols-4 gap-4 -mt-8">
+            {[1, 2, 3, 4].map((i) => (
+              <Skeleton key={i} className="h-32" />
+            ))}
+          </div>
+          <Skeleton className="h-96" />
+        </div>
       </div>
     );
   }
@@ -71,9 +78,11 @@ export default function AdminPage() {
   if (currentUser?.role !== "admin") {
     return (
       <div className="flex items-center justify-center min-h-[60vh]" data-testid="page-admin-denied">
-        <Card className="max-w-md">
+        <Card className="max-w-md border-primary/20">
           <CardContent className="pt-6 text-center">
-            <ShieldCheck className="h-16 w-16 mx-auto text-muted-foreground mb-4" />
+            <div className="h-16 w-16 mx-auto bg-primary/10 rounded-full flex items-center justify-center mb-4">
+              <ShieldCheck className="h-8 w-8 text-primary" />
+            </div>
             <h2 className="text-2xl font-bold mb-2">Access Denied</h2>
             <p className="text-muted-foreground">
               You don't have permission to access the admin dashboard.
@@ -90,123 +99,138 @@ export default function AdminPage() {
   const regularUsers = users.filter((u) => u.role === "user").length;
 
   return (
-    <div className="p-6 space-y-6" data-testid="page-admin">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
-        <p className="text-muted-foreground">Manage users and view their fitness progress</p>
+    <div className="min-h-screen" data-testid="page-admin">
+      <div className="bg-primary">
+        <div className="max-w-6xl mx-auto px-4 md:px-8 py-12">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-accent mb-2">Admin Dashboard</h1>
+          <p className="text-white/70 text-lg">Manage users and view their fitness progress</p>
+        </div>
       </div>
 
-      <div className="grid md:grid-cols-4 gap-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Users</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
+      <div className="max-w-6xl mx-auto px-4 md:px-8 py-8 space-y-6">
+        <div className="grid md:grid-cols-4 gap-4 -mt-8">
+          <Card className="border-primary/20">
+            <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Total Users</CardTitle>
+              <div className="h-10 w-10 bg-primary rounded-lg flex items-center justify-center">
+                <Users className="h-5 w-5 text-white" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold" data-testid="stat-total-users">{totalUsers}</div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-primary/20">
+            <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Admins</CardTitle>
+              <div className="h-10 w-10 bg-primary rounded-lg flex items-center justify-center">
+                <ShieldCheck className="h-5 w-5 text-white" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold" data-testid="stat-admin-users">{adminUsers}</div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-primary/20">
+            <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Regular Users</CardTitle>
+              <div className="h-10 w-10 bg-primary rounded-lg flex items-center justify-center">
+                <Users className="h-5 w-5 text-white" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold" data-testid="stat-regular-users">{regularUsers}</div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-primary/20">
+            <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Platform</CardTitle>
+              <div className="h-10 w-10 bg-accent rounded-lg flex items-center justify-center">
+                <Dumbbell className="h-5 w-5 text-primary" />
+              </div>
+            </CardHeader>
+            <CardContent>
+              <div className="text-3xl font-bold text-accent">Active</div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <Card className="border-primary/20">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Users className="h-5 w-5 text-primary" />
+              All Users
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold" data-testid="stat-total-users">{totalUsers}</div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Admins</CardTitle>
-            <ShieldCheck className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold" data-testid="stat-admin-users">{adminUsers}</div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Regular Users</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold" data-testid="stat-regular-users">{regularUsers}</div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Platform</CardTitle>
-            <Dumbbell className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">Active</div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Users className="h-5 w-5" />
-            All Users
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>User</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Role</TableHead>
-                <TableHead>Goal</TableHead>
-                <TableHead>Activity</TableHead>
-                <TableHead>Joined</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {users.map((user) => (
-                <TableRow key={user.id} data-testid={`row-user-${user.id}`}>
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      <Avatar className="h-9 w-9">
-                        <AvatarImage src={user.profileImageUrl || undefined} />
-                        <AvatarFallback>
-                          {(user.firstName?.[0] || "") + (user.lastName?.[0] || "") || "U"}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div>
-                        <div className="font-medium">
-                          {user.firstName} {user.lastName}
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>User</TableHead>
+                  <TableHead>Email</TableHead>
+                  <TableHead>Role</TableHead>
+                  <TableHead>Goal</TableHead>
+                  <TableHead>Activity</TableHead>
+                  <TableHead>Joined</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {users.map((user) => (
+                  <TableRow key={user.id} data-testid={`row-user-${user.id}`}>
+                    <TableCell>
+                      <div className="flex items-center gap-3">
+                        <Avatar className="h-9 w-9 border-2 border-primary/20">
+                          <AvatarImage src={user.profileImageUrl || undefined} />
+                          <AvatarFallback className="bg-primary text-white">
+                            {(user.firstName?.[0] || "") + (user.lastName?.[0] || "") || "U"}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div>
+                          <div className="font-medium">
+                            {user.firstName} {user.lastName}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </TableCell>
-                  <TableCell className="text-muted-foreground">
-                    {user.email || "—"}
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant={user.role === "admin" ? "default" : "secondary"}>
-                      {user.role}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="max-w-[200px] truncate">
-                    {user.goal || "—"}
-                  </TableCell>
-                  <TableCell>
-                    <UserSessionsCard userId={user.id} />
-                  </TableCell>
-                  <TableCell className="text-muted-foreground">
-                    {user.createdAt
-                      ? new Date(user.createdAt).toLocaleDateString()
-                      : "—"}
-                  </TableCell>
-                </TableRow>
-              ))}
-              {users.length === 0 && (
-                <TableRow>
-                  <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
-                    No users found
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {user.email || "—"}
+                    </TableCell>
+                    <TableCell>
+                      <Badge 
+                        variant={user.role === "admin" ? "default" : "secondary"}
+                        className={user.role === "admin" ? "bg-accent text-primary" : ""}
+                      >
+                        {user.role}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="max-w-[200px] truncate">
+                      {user.goal || "—"}
+                    </TableCell>
+                    <TableCell>
+                      <UserSessionsCard userId={user.id} />
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {user.createdAt
+                        ? new Date(user.createdAt).toLocaleDateString()
+                        : "—"}
+                    </TableCell>
+                  </TableRow>
+                ))}
+                {users.length === 0 && (
+                  <TableRow>
+                    <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
+                      No users found
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

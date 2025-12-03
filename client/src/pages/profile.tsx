@@ -81,37 +81,44 @@ export default function ProfilePage() {
 
   return (
     <div className="min-h-screen" data-testid="page-profile">
-      <div className="relative h-48 md:h-64 bg-gradient-to-br from-primary/30 via-primary/10 to-background overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMtOS45NDEgMC0xOCA4LjA1OS0xOCAxOHM4LjA1OSAxOCAxOCAxOCAxOC04LjA1OSAxOC0xOC04LjA1OS0xOC0xOC0xOHptMCAzMmMtNy43MzIgMC0xNC02LjI2OC0xNC0xNHM2LjI2OC0xNCAxNC0xNCAxNCA2LjI2OCAxNCAxNC02LjI2OCAxNC0xNCAxNHoiIGZpbGw9ImN1cnJlbnRDb2xvciIgZmlsbC1vcGFjaXR5PSIuMDUiLz48L2c+PC9zdmc+')] opacity-50" />
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background to-transparent" />
+      <div className="relative bg-primary overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-10 right-10 w-64 h-64 bg-accent rounded-full blur-3xl" />
+          <div className="absolute bottom-10 left-10 w-48 h-48 bg-accent rounded-full blur-3xl" />
+        </div>
+        <div className="max-w-6xl mx-auto px-4 md:px-8 py-12 relative z-10">
+          <div className="flex flex-col md:flex-row md:items-center gap-6">
+            <Avatar className="h-28 w-28 border-4 border-accent shadow-lg">
+              <AvatarImage src={user?.profileImageUrl || undefined} />
+              <AvatarFallback className="text-3xl font-bold bg-accent text-primary">
+                {user?.firstName?.charAt(0) || user?.email?.charAt(0) || "U"}
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex-1">
+              <h1 className="text-3xl md:text-4xl font-extrabold text-accent" data-testid="text-user-name">
+                {user?.firstName ? `${user.firstName} ${user.lastName || ""}`.trim() : user?.email || "Welcome"}
+              </h1>
+              {user?.goal && (
+                <p className="text-lg text-white/80 flex items-center gap-2 mt-2">
+                  <Target className="h-5 w-5 text-accent" />
+                  {user.goal}
+                </p>
+              )}
+            </div>
+            <Button 
+              variant="outline" 
+              className="gap-2 border-white/30 text-white hover:bg-white/10" 
+              data-testid="button-edit-profile"
+            >
+              <Edit2 className="h-4 w-4" />
+              Edit Profile
+            </Button>
+          </div>
+        </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 md:px-8 -mt-20 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end gap-4 mb-8">
-          <Avatar className="h-32 w-32 border-4 border-background shadow-lg">
-            <AvatarImage src={user?.profileImageUrl || undefined} />
-            <AvatarFallback className="text-3xl font-bold bg-primary text-primary-foreground">
-              {user?.firstName?.charAt(0) || user?.email?.charAt(0) || "U"}
-            </AvatarFallback>
-          </Avatar>
-          <div className="flex-1">
-            <h1 className="text-3xl md:text-4xl font-bold" data-testid="text-user-name">
-              {user?.firstName ? `${user.firstName} ${user.lastName || ""}`.trim() : user?.email || "Welcome"}
-            </h1>
-            {user?.goal && (
-              <p className="text-lg text-muted-foreground flex items-center gap-2 mt-1">
-                <Target className="h-5 w-5 text-primary" />
-                {user.goal}
-              </p>
-            )}
-          </div>
-          <Button variant="outline" className="gap-2" data-testid="button-edit-profile">
-            <Edit2 className="h-4 w-4" />
-            Edit Profile
-          </Button>
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div className="max-w-6xl mx-auto px-4 md:px-8 py-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 -mt-8">
           <StatCard
             label="Current Weight"
             value={user?.currentWeight ? `${user.currentWeight} lbs` : "--"}
@@ -140,20 +147,20 @@ export default function ProfilePage() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 md:w-auto md:inline-flex">
-            <TabsTrigger value="overview" data-testid="tab-overview">
+          <TabsList className="grid w-full grid-cols-4 md:w-auto md:inline-flex bg-primary/10">
+            <TabsTrigger value="overview" className="data-[state=active]:bg-primary data-[state=active]:text-white" data-testid="tab-overview">
               <TrendingUp className="h-4 w-4 mr-2 hidden md:block" />
               Overview
             </TabsTrigger>
-            <TabsTrigger value="workouts" data-testid="tab-workouts">
+            <TabsTrigger value="workouts" className="data-[state=active]:bg-primary data-[state=active]:text-white" data-testid="tab-workouts">
               <Dumbbell className="h-4 w-4 mr-2 hidden md:block" />
               Workouts
             </TabsTrigger>
-            <TabsTrigger value="meals" data-testid="tab-meals">
+            <TabsTrigger value="meals" className="data-[state=active]:bg-primary data-[state=active]:text-white" data-testid="tab-meals">
               <UtensilsCrossed className="h-4 w-4 mr-2 hidden md:block" />
               Meals
             </TabsTrigger>
-            <TabsTrigger value="photos" data-testid="tab-photos">
+            <TabsTrigger value="photos" className="data-[state=active]:bg-primary data-[state=active]:text-white" data-testid="tab-photos">
               <Camera className="h-4 w-4 mr-2 hidden md:block" />
               Photos
             </TabsTrigger>
@@ -161,10 +168,10 @@ export default function ProfilePage() {
 
           <TabsContent value="overview" className="space-y-6">
             <div className="grid md:grid-cols-2 gap-6">
-              <Card>
+              <Card className="border-primary/20">
                 <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
                   <CardTitle className="text-lg">Body Measurements</CardTitle>
-                  <Button variant="ghost" size="sm" data-testid="button-add-measurement">
+                  <Button variant="ghost" size="sm" className="text-primary" data-testid="button-add-measurement">
                     Add
                   </Button>
                 </CardHeader>
@@ -215,11 +222,11 @@ export default function ProfilePage() {
                 </CardContent>
               </Card>
 
-              <Card>
+              <Card className="border-primary/20">
                 <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
                   <CardTitle className="text-lg">Active Meal Plan</CardTitle>
                   <Link href="/meals">
-                    <Button variant="ghost" size="sm" data-testid="button-view-meal-plans">
+                    <Button variant="ghost" size="sm" className="text-primary" data-testid="button-view-meal-plans">
                       View All
                     </Button>
                   </Link>
@@ -239,11 +246,11 @@ export default function ProfilePage() {
               </Card>
             </div>
 
-            <Card>
+            <Card className="border-primary/20">
               <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
                 <CardTitle className="text-lg">Recent Activity</CardTitle>
                 <Link href="/progress">
-                  <Button variant="ghost" size="sm" data-testid="button-view-activity">
+                  <Button variant="ghost" size="sm" className="text-primary" data-testid="button-view-activity">
                     View All
                   </Button>
                 </Link>
@@ -256,11 +263,11 @@ export default function ProfilePage() {
                       return (
                         <div
                           key={session.id}
-                          className="flex items-center gap-3 p-3 rounded-lg bg-muted/50"
+                          className="flex items-center gap-3 p-3 rounded-lg bg-primary/5"
                           data-testid={`activity-${session.id}`}
                         >
-                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                            <Dumbbell className="h-5 w-5 text-primary" />
+                          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
+                            <Dumbbell className="h-5 w-5 text-white" />
                           </div>
                           <div className="flex-1">
                             <p className="font-medium">{workout?.name || "Workout"}</p>
@@ -270,6 +277,7 @@ export default function ProfilePage() {
                           </div>
                           <Badge
                             variant={session.status === "completed" ? "default" : "secondary"}
+                            className={session.status === "completed" ? "bg-accent text-primary" : ""}
                           >
                             {session.status}
                           </Badge>
@@ -290,11 +298,11 @@ export default function ProfilePage() {
           </TabsContent>
 
           <TabsContent value="workouts" className="space-y-6">
-            <Card>
+            <Card className="border-primary/20">
               <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
                 <CardTitle className="text-lg">My Workout Plans</CardTitle>
                 <Link href="/workouts">
-                  <Button size="sm" data-testid="button-browse-workouts">
+                  <Button size="sm" className="bg-primary text-white hover:bg-primary/90" data-testid="button-browse-workouts">
                     Browse Workouts
                   </Button>
                 </Link>
@@ -304,10 +312,10 @@ export default function ProfilePage() {
                   <div className="grid md:grid-cols-2 gap-4">
                     {workouts.slice(0, 4).map((workout) => (
                       <Link key={workout.id} href={`/workouts/${workout.id}`}>
-                        <Card className="p-4 hover-elevate cursor-pointer">
+                        <Card className="p-4 hover-elevate cursor-pointer border-primary/20">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                              <Dumbbell className="h-6 w-6 text-primary" />
+                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary">
+                              <Dumbbell className="h-6 w-6 text-white" />
                             </div>
                             <div className="flex-1">
                               <p className="font-semibold">{workout.name}</p>
@@ -348,7 +356,7 @@ export default function ProfilePage() {
                   />
                 ))
               ) : (
-                <Card className="p-8">
+                <Card className="p-8 border-primary/20">
                   <EmptyState
                     icon={UtensilsCrossed}
                     title="No meal plans yet"
@@ -365,7 +373,7 @@ export default function ProfilePage() {
           </TabsContent>
 
           <TabsContent value="photos" className="space-y-6">
-            <Card>
+            <Card className="border-primary/20">
               <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
                 <CardTitle className="text-lg">Progress Photos</CardTitle>
               </CardHeader>
@@ -396,15 +404,18 @@ export default function ProfilePage() {
 function ProfileSkeleton() {
   return (
     <div className="min-h-screen">
-      <div className="h-48 md:h-64 bg-gradient-to-br from-primary/30 via-primary/10 to-background" />
-      <div className="max-w-6xl mx-auto px-4 md:px-8 -mt-20 relative z-10">
-        <div className="flex items-end gap-4 mb-8">
-          <Skeleton className="h-32 w-32 rounded-full" />
-          <div className="space-y-2">
-            <Skeleton className="h-10 w-48" />
-            <Skeleton className="h-6 w-64" />
+      <div className="bg-primary py-12">
+        <div className="max-w-6xl mx-auto px-4 md:px-8">
+          <div className="flex items-center gap-4">
+            <Skeleton className="h-28 w-28 rounded-full bg-white/20" />
+            <div className="space-y-2">
+              <Skeleton className="h-10 w-48 bg-white/20" />
+              <Skeleton className="h-6 w-64 bg-white/20" />
+            </div>
           </div>
         </div>
+      </div>
+      <div className="max-w-6xl mx-auto px-4 md:px-8 py-8 -mt-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           {[1, 2, 3, 4].map((i) => (
             <Skeleton key={i} className="h-24 rounded-lg" />

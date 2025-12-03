@@ -107,51 +107,89 @@ export default function MealsPage() {
 
   return (
     <div className="min-h-screen" data-testid="page-meals">
+      <div className="bg-primary">
+        <div className="max-w-4xl mx-auto px-4 md:px-8 py-12">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-accent mb-2">Meal Plans</h1>
+          <p className="text-white/70 text-lg">
+            Manage your nutrition and diet goals
+          </p>
+        </div>
+      </div>
+
       <div className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
         <div className="max-w-4xl mx-auto px-4 md:px-8 py-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-3xl font-bold">Meal Plans</h1>
-              <p className="text-muted-foreground">
-                Manage your nutrition and diet goals
-              </p>
+          <div className="flex items-center gap-3">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                type="search"
+                placeholder="Search meal plans..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10 border-primary/30 focus:border-primary"
+                data-testid="input-search-meals"
+              />
             </div>
-            <div className="flex items-center gap-3">
-              <div className="relative flex-1 md:w-64">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  type="search"
-                  placeholder="Search meal plans..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="pl-10"
-                  data-testid="input-search-meals"
-                />
-              </div>
-              <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-                <DialogTrigger asChild>
-                  <Button className="gap-2 shrink-0" data-testid="button-create-meal-plan">
-                    <Plus className="h-4 w-4" />
-                    New Plan
-                  </Button>
-                </DialogTrigger>
-                <DialogContent>
-                  <DialogHeader>
-                    <DialogTitle>Create Meal Plan</DialogTitle>
-                  </DialogHeader>
-                  <Form {...form}>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
+              <DialogTrigger asChild>
+                <Button className="gap-2 shrink-0 bg-primary text-white hover:bg-primary/90" data-testid="button-create-meal-plan">
+                  <Plus className="h-4 w-4" />
+                  New Plan
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Create Meal Plan</DialogTitle>
+                </DialogHeader>
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                    <FormField
+                      control={form.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Plan Name</FormLabel>
+                          <FormControl>
+                            <Input
+                              placeholder="e.g., High Protein Diet"
+                              {...field}
+                              data-testid="input-meal-plan-name"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="description"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Description</FormLabel>
+                          <FormControl>
+                            <Textarea
+                              placeholder="Describe your meal plan..."
+                              {...field}
+                              data-testid="input-meal-plan-description"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <div className="grid grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
-                        name="name"
+                        name="calories"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Plan Name</FormLabel>
+                            <FormLabel>Daily Calories</FormLabel>
                             <FormControl>
                               <Input
-                                placeholder="e.g., High Protein Diet"
+                                type="number"
+                                placeholder="2000"
                                 {...field}
-                                data-testid="input-meal-plan-name"
+                                data-testid="input-meal-plan-calories"
                               />
                             </FormControl>
                             <FormMessage />
@@ -160,123 +198,87 @@ export default function MealsPage() {
                       />
                       <FormField
                         control={form.control}
-                        name="description"
+                        name="protein"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Description</FormLabel>
+                            <FormLabel>Protein (g)</FormLabel>
                             <FormControl>
-                              <Textarea
-                                placeholder="Describe your meal plan..."
+                              <Input
+                                type="number"
+                                placeholder="150"
                                 {...field}
-                                data-testid="input-meal-plan-description"
+                                data-testid="input-meal-plan-protein"
                               />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
                         )}
                       />
-                      <div className="grid grid-cols-2 gap-4">
-                        <FormField
-                          control={form.control}
-                          name="calories"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>Daily Calories</FormLabel>
-                              <FormControl>
-                                <Input
-                                  type="number"
-                                  placeholder="2000"
-                                  {...field}
-                                  data-testid="input-meal-plan-calories"
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        <FormField
-                          control={form.control}
-                          name="protein"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>Protein (g)</FormLabel>
-                              <FormControl>
-                                <Input
-                                  type="number"
-                                  placeholder="150"
-                                  {...field}
-                                  data-testid="input-meal-plan-protein"
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        <FormField
-                          control={form.control}
-                          name="carbs"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>Carbs (g)</FormLabel>
-                              <FormControl>
-                                <Input
-                                  type="number"
-                                  placeholder="200"
-                                  {...field}
-                                  data-testid="input-meal-plan-carbs"
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                        <FormField
-                          control={form.control}
-                          name="fat"
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>Fat (g)</FormLabel>
-                              <FormControl>
-                                <Input
-                                  type="number"
-                                  placeholder="65"
-                                  {...field}
-                                  data-testid="input-meal-plan-fat"
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
-                      </div>
-                      <div className="flex justify-end gap-3">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          onClick={() => setIsCreateDialogOpen(false)}
-                        >
-                          Cancel
-                        </Button>
-                        <Button
-                          type="submit"
-                          disabled={createMealPlanMutation.isPending}
-                          data-testid="button-submit-meal-plan"
-                        >
-                          {createMealPlanMutation.isPending ? "Creating..." : "Create Plan"}
-                        </Button>
-                      </div>
-                    </form>
-                  </Form>
-                </DialogContent>
-              </Dialog>
-            </div>
+                      <FormField
+                        control={form.control}
+                        name="carbs"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Carbs (g)</FormLabel>
+                            <FormControl>
+                              <Input
+                                type="number"
+                                placeholder="200"
+                                {...field}
+                                data-testid="input-meal-plan-carbs"
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="fat"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Fat (g)</FormLabel>
+                            <FormControl>
+                              <Input
+                                type="number"
+                                placeholder="65"
+                                {...field}
+                                data-testid="input-meal-plan-fat"
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                    <div className="flex justify-end gap-3">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setIsCreateDialogOpen(false)}
+                      >
+                        Cancel
+                      </Button>
+                      <Button
+                        type="submit"
+                        disabled={createMealPlanMutation.isPending}
+                        className="bg-primary text-white hover:bg-primary/90"
+                        data-testid="button-submit-meal-plan"
+                      >
+                        {createMealPlanMutation.isPending ? "Creating..." : "Create Plan"}
+                      </Button>
+                    </div>
+                  </form>
+                </Form>
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 md:px-8 py-8">
         {activePlan && (
-          <Card className="mb-8 border-primary/50 bg-primary/5">
+          <Card className="mb-8 border-accent bg-accent/10">
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center gap-2">
                 <UtensilsCrossed className="h-5 w-5 text-primary" />
@@ -316,7 +318,7 @@ export default function MealsPage() {
                 ))}
             </div>
           ) : mealPlans.length === 0 ? (
-            <Card className="p-8">
+            <Card className="p-8 border-primary/20">
               <EmptyState
                 icon={UtensilsCrossed}
                 title="No meal plans yet"

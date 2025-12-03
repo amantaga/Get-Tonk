@@ -41,23 +41,26 @@ export default function WorkoutsPage() {
 
   return (
     <div className="min-h-screen" data-testid="page-workouts">
+      <div className="bg-primary">
+        <div className="max-w-6xl mx-auto px-4 md:px-8 py-12">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-accent mb-2">Workouts</h1>
+          <p className="text-white/70 text-lg">
+            {filteredWorkouts.length} workout{filteredWorkouts.length !== 1 ? "s" : ""} available
+          </p>
+        </div>
+      </div>
+
       <div className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
         <div className="max-w-6xl mx-auto px-4 md:px-8 py-4 space-y-4">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <h1 className="text-3xl font-bold">Workouts</h1>
-              <p className="text-muted-foreground">
-                {filteredWorkouts.length} workout{filteredWorkouts.length !== 1 ? "s" : ""} available
-              </p>
-            </div>
-            <div className="relative w-full md:w-80">
+          <div className="flex flex-col md:flex-row md:items-center gap-4">
+            <div className="relative flex-1">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 type="search"
                 placeholder="Search workouts..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10"
+                className="pl-10 border-primary/30 focus:border-primary"
                 data-testid="input-search-workouts"
               />
             </div>
@@ -71,7 +74,7 @@ export default function WorkoutsPage() {
                   variant={selectedCategory === category ? "default" : "outline"}
                   size="sm"
                   onClick={() => setSelectedCategory(category)}
-                  className="shrink-0"
+                  className={`shrink-0 ${selectedCategory === category ? 'bg-primary text-white' : 'border-primary/30 text-primary hover:bg-primary/10'}`}
                   data-testid={`button-category-${category.toLowerCase()}`}
                 >
                   {category}
@@ -87,7 +90,7 @@ export default function WorkoutsPage() {
                 <Badge
                   key={difficulty}
                   variant={selectedDifficulty === difficulty ? "default" : "outline"}
-                  className="cursor-pointer shrink-0"
+                  className={`cursor-pointer shrink-0 ${selectedDifficulty === difficulty ? 'bg-accent text-primary' : 'border-primary/30 text-primary'}`}
                   onClick={() => setSelectedDifficulty(difficulty)}
                   data-testid={`badge-difficulty-${difficulty.toLowerCase()}`}
                 >
@@ -131,7 +134,7 @@ export default function WorkoutsPage() {
 
 function WorkoutCardSkeleton() {
   return (
-    <div className="rounded-lg border bg-card">
+    <div className="rounded-lg border border-primary/20 bg-card">
       <Skeleton className="aspect-video rounded-t-lg" />
       <div className="p-4 space-y-3">
         <Skeleton className="h-6 w-3/4" />

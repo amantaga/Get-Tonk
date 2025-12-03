@@ -215,7 +215,7 @@ export default function WorkoutDetailPage() {
   if (isRecordMode && recordState && currentExercise) {
     return (
       <div className="min-h-screen flex flex-col" data-testid="page-workout-record">
-        <div className="sticky top-0 z-20 bg-background border-b">
+        <div className="sticky top-0 z-20 bg-primary border-b border-white/10">
           <div className="max-w-3xl mx-auto px-4 py-3">
             <div className="flex items-center justify-between gap-4 mb-3">
               <div className="flex items-center gap-3">
@@ -223,19 +223,20 @@ export default function WorkoutDetailPage() {
                   variant="ghost"
                   size="icon"
                   onClick={handleCancelWorkout}
+                  className="text-white hover:bg-white/10"
                   data-testid="button-cancel-workout"
                 >
                   <ArrowLeft className="h-5 w-5" />
                 </Button>
                 <div>
-                  <h1 className="font-semibold" data-testid="text-workout-name">
+                  <h1 className="font-semibold text-accent" data-testid="text-workout-name">
                     {workout.name}
                   </h1>
-                  <p className="text-sm text-muted-foreground">Recording</p>
+                  <p className="text-sm text-white/60">Recording</p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <Badge variant="outline" className="gap-1 tabular-nums">
+                <Badge variant="outline" className="gap-1 tabular-nums border-accent text-accent">
                   <Timer className="h-3 w-3" />
                   {formatTime(elapsedTime)}
                 </Badge>
@@ -243,12 +244,12 @@ export default function WorkoutDetailPage() {
             </div>
             <div className="space-y-1">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Progress</span>
-                <span className="font-medium">
+                <span className="text-white/60">Progress</span>
+                <span className="font-medium text-white">
                   {completedSets} / {totalSets} sets
                 </span>
               </div>
-              <Progress value={(completedSets / totalSets) * 100} className="h-2" />
+              <Progress value={(completedSets / totalSets) * 100} className="h-2 bg-white/20" />
             </div>
           </div>
         </div>
@@ -264,6 +265,7 @@ export default function WorkoutDetailPage() {
                   prev ? { ...prev, currentExerciseIndex: prev.currentExerciseIndex - 1 } : prev
                 )
               }
+              className="border-primary/30"
               data-testid="button-prev-exercise"
             >
               <ChevronLeft className="h-5 w-5" />
@@ -289,13 +291,14 @@ export default function WorkoutDetailPage() {
                   prev ? { ...prev, currentExerciseIndex: prev.currentExerciseIndex + 1 } : prev
                 )
               }
+              className="border-primary/30"
               data-testid="button-next-exercise"
             >
               <ChevronRight className="h-5 w-5" />
             </Button>
           </div>
 
-          <Card>
+          <Card className="border-primary/20">
             <CardContent className="p-4 space-y-3">
               {Array.from({ length: currentExercise.sets }, (_, i) => i + 1).map(
                 (setNumber) => {
@@ -329,7 +332,7 @@ export default function WorkoutDetailPage() {
           </Card>
 
           {currentExercise.notes && (
-            <Card className="mt-4">
+            <Card className="mt-4 border-primary/20">
               <CardContent className="p-4">
                 <p className="text-sm text-muted-foreground">
                   <strong>Notes:</strong> {currentExercise.notes}
@@ -343,7 +346,7 @@ export default function WorkoutDetailPage() {
           <div className="max-w-3xl mx-auto flex gap-3">
             <Button
               variant="outline"
-              className="flex-1 gap-2"
+              className="flex-1 gap-2 border-primary/30"
               onClick={handleCancelWorkout}
               data-testid="button-cancel-session"
             >
@@ -351,7 +354,7 @@ export default function WorkoutDetailPage() {
               Cancel
             </Button>
             <Button
-              className="flex-1 gap-2"
+              className="flex-1 gap-2 bg-accent text-primary hover:bg-accent/90"
               onClick={handleFinishWorkout}
               disabled={completeSessionMutation.isPending}
               data-testid="button-finish-workout"
@@ -367,44 +370,36 @@ export default function WorkoutDetailPage() {
 
   return (
     <div className="min-h-screen" data-testid="page-workout-detail">
-      <div className="sticky top-0 z-10 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
-        <div className="max-w-3xl mx-auto px-4 py-4">
-          <div className="flex items-center gap-3">
+      <div className="bg-primary">
+        <div className="max-w-3xl mx-auto px-4 py-6">
+          <div className="flex items-center gap-3 mb-6">
             <Link href="/workouts">
-              <Button variant="ghost" size="icon" data-testid="button-back">
+              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10" data-testid="button-back">
                 <ArrowLeft className="h-5 w-5" />
               </Button>
             </Link>
             <div className="flex-1">
-              <h1 className="text-xl font-bold" data-testid="text-workout-name">
+              <h1 className="text-2xl font-extrabold text-accent" data-testid="text-workout-name">
                 {workout.name}
               </h1>
             </div>
+          </div>
+          <div className="flex items-center gap-3 flex-wrap">
+            <Badge className="bg-accent text-primary border-0 font-semibold">
+              {workout.category}
+            </Badge>
+            <Badge className="bg-white/20 text-white border-0 font-semibold">
+              {workout.difficulty}
+            </Badge>
+            <Badge className="bg-white/20 text-white border-0 gap-1">
+              <Clock className="h-3 w-3" />
+              {workout.duration} min
+            </Badge>
           </div>
         </div>
       </div>
 
       <div className="max-w-3xl mx-auto px-4 py-6 pb-24">
-        <div className="relative aspect-video rounded-xl overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5 mb-6">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <Dumbbell className="h-24 w-24 text-primary/30" />
-          </div>
-          <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
-            <div className="flex items-center gap-3">
-              <Badge variant="secondary" className="bg-white/20 text-white border-0">
-                {workout.category}
-              </Badge>
-              <Badge variant="secondary" className="bg-white/20 text-white border-0">
-                {workout.difficulty}
-              </Badge>
-              <Badge variant="secondary" className="bg-white/20 text-white border-0 gap-1">
-                <Clock className="h-3 w-3" />
-                {workout.duration} min
-              </Badge>
-            </div>
-          </div>
-        </div>
-
         {workout.description && (
           <p className="text-muted-foreground mb-6">{workout.description}</p>
         )}
@@ -414,7 +409,7 @@ export default function WorkoutDetailPage() {
             <h3 className="text-sm font-medium mb-2">Equipment Needed</h3>
             <div className="flex flex-wrap gap-2">
               {workout.equipment.map((item) => (
-                <Badge key={item} variant="outline">
+                <Badge key={item} variant="outline" className="border-primary/30 text-primary">
                   {item}
                 </Badge>
               ))}
@@ -422,7 +417,7 @@ export default function WorkoutDetailPage() {
           </div>
         )}
 
-        <Card>
+        <Card className="border-primary/20">
           <CardHeader className="pb-2">
             <CardTitle className="text-lg">
               Exercises ({exercises.length})
@@ -439,7 +434,7 @@ export default function WorkoutDetailPage() {
                   >
                     <AccordionTrigger className="hover:no-underline">
                       <div className="flex items-center gap-3 text-left">
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white">
                           {index + 1}
                         </div>
                         <div>
@@ -489,7 +484,7 @@ export default function WorkoutDetailPage() {
         <div className="max-w-3xl mx-auto">
           <Button
             size="lg"
-            className="w-full gap-2 text-lg"
+            className="w-full gap-2 text-lg bg-primary text-white hover:bg-primary/90"
             onClick={() => startSessionMutation.mutate()}
             disabled={startSessionMutation.isPending || exercises.length === 0}
             data-testid="button-begin-workout"
@@ -512,16 +507,15 @@ export default function WorkoutDetailPage() {
 function WorkoutDetailSkeleton() {
   return (
     <div className="min-h-screen">
-      <div className="sticky top-0 z-10 bg-background border-b">
-        <div className="max-w-3xl mx-auto px-4 py-4">
+      <div className="bg-primary py-6">
+        <div className="max-w-3xl mx-auto px-4">
           <div className="flex items-center gap-3">
-            <Skeleton className="h-10 w-10 rounded-md" />
-            <Skeleton className="h-7 w-48" />
+            <Skeleton className="h-10 w-10 rounded-md bg-white/20" />
+            <Skeleton className="h-7 w-48 bg-white/20" />
           </div>
         </div>
       </div>
       <div className="max-w-3xl mx-auto px-4 py-6">
-        <Skeleton className="aspect-video rounded-xl mb-6" />
         <Skeleton className="h-20 w-full mb-6" />
         <Skeleton className="h-64 w-full" />
       </div>
