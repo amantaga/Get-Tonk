@@ -52,8 +52,8 @@ export function AppSidebar() {
               <Activity className="h-6 w-6 text-primary" />
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-white">FitTrack</h1>
-              <p className="text-xs text-white/60">Personal Trainer</p>
+              <h1 className="text-xl font-bold tracking-tight text-accent">GetTonk</h1>
+              <p className="text-xs text-white/60">by AmanFit</p>
             </div>
           </div>
         </Link>

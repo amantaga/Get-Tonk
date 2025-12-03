@@ -1,10 +1,10 @@
-# FitTrack Pro - Fitness Tracking Application
+# GetTonk by AmanFit - Fitness Tracking Application
 
 ## Overview
 
-FitTrack Pro is a comprehensive fitness tracking web application designed to help users monitor their workout routines, meal plans, body measurements, and progress over time. The application provides an intuitive interface for logging exercises, tracking nutritional intake, and visualizing fitness progress through photos and data metrics.
+GetTonk by AmanFit is a comprehensive fitness tracking web application designed to help users monitor their workout routines, meal plans, body measurements, and progress over time. The application provides an intuitive interface for logging exercises, tracking nutritional intake, and visualizing fitness progress through photos and data metrics.
 
-The app follows a modern fitness app aesthetic inspired by Nike Training Club, Strong, and Strava, emphasizing motivation through bold typography, clean data presentation, and athletic energy in the visual design.
+The app follows an ultra-minimalist aesthetic inspired by amanfit.com, featuring a bold blue (#26267a) and yellow (#fffc75) color scheme with confident typography and clean data presentation.
 
 ## User Preferences
 

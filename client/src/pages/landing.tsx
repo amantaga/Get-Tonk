@@ -5,9 +5,12 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-primary">
       <header className="flex items-center justify-between p-6 max-w-7xl mx-auto">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
           <Dumbbell className="h-8 w-8 text-accent" />
-          <span className="text-2xl font-bold tracking-tight text-white">FitTrack Pro</span>
+          <div>
+            <span className="text-2xl font-bold tracking-tight text-accent">GetTonk</span>
+            <span className="text-xs text-white/60 block">by AmanFit</span>
+          </div>
         </div>
         <Button 
           asChild 
@@ -22,14 +25,14 @@ export default function LandingPage() {
       <main className="max-w-7xl mx-auto px-6">
         <section className="py-24 md:py-32">
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-accent leading-tight">
-            No hype.
+            Get Tonk.
           </h1>
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-white leading-tight mb-8">
-            Tried and Tested.
+            No Excuses.
           </h1>
           <p className="text-xl md:text-2xl text-white/80 max-w-2xl mb-12">
             Track workouts, monitor progress, and reach your goals. 
-            Your personal fitness companion designed to help you succeed.
+            Your personal fitness companion by AmanFit.
           </p>
           <Button 
             size="lg" 
@@ -83,10 +86,10 @@ export default function LandingPage() {
         </section>
 
         <section className="py-24 text-center border-t border-white/10">
-          <h2 className="text-4xl md:text-5xl font-bold text-accent mb-6">Ready to Start?</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-accent mb-6">Ready to Get Tonk?</h2>
           <p className="text-white/70 mb-10 max-w-xl mx-auto text-lg">
-            Join users who are transforming their bodies with FitTrack Pro.
-            Sign up for free and start your fitness journey today.
+            Join the AmanFit community and start your transformation today.
+            Sign up for free and get started now.
           </p>
           <Button 
             size="lg" 
@@ -102,7 +105,7 @@ export default function LandingPage() {
       </main>
 
       <footer className="border-t border-white/10 py-8 text-center text-white/50">
-        <p>&copy; 2024 FitTrack Pro. All rights reserved.</p>
+        <p>&copy; 2024 GetTonk by AmanFit. All rights reserved.</p>
       </footer>
     </div>
   );
