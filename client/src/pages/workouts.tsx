@@ -54,7 +54,7 @@ export default function WorkoutsPage() {
         <div className="max-w-6xl mx-auto px-4 md:px-8 py-4 space-y-4">
           <div className="flex flex-col md:flex-row md:items-center gap-4">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
               <Input
                 type="search"
                 placeholder="Search workouts..."
@@ -62,37 +62,43 @@ export default function WorkoutsPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10 border-primary/30 focus:border-primary"
                 data-testid="input-search-workouts"
+                aria-label="Search workouts"
               />
             </div>
           </div>
 
           <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4 md:mx-0 md:px-0">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4 md:mx-0 md:px-0" role="group" aria-label="Filter by category">
               {categories.map((category) => (
                 <Button
                   key={category}
                   variant={selectedCategory === category ? "default" : "outline"}
                   size="sm"
                   onClick={() => setSelectedCategory(category)}
-                  className={`shrink-0 ${selectedCategory === category ? 'bg-primary text-white' : 'border-primary/30 text-primary hover:bg-primary/10'}`}
+                  className={`shrink-0 ${selectedCategory === category ? 'bg-primary text-white font-bold' : 'border-primary/30 text-primary hover:bg-primary/10'}`}
                   data-testid={`button-category-${category.toLowerCase()}`}
+                  aria-pressed={selectedCategory === category}
                 >
                   {category}
                 </Button>
               ))}
             </div>
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4 md:mx-0 md:px-0">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-4 px-4 md:mx-0 md:px-0" role="group" aria-label="Filter by difficulty">
               <span className="text-sm text-muted-foreground shrink-0 flex items-center gap-1">
-                <Filter className="h-4 w-4" />
+                <Filter className="h-4 w-4" aria-hidden="true" />
                 Difficulty:
               </span>
               {difficulties.map((difficulty) => (
                 <Badge
                   key={difficulty}
                   variant={selectedDifficulty === difficulty ? "default" : "outline"}
-                  className={`cursor-pointer shrink-0 ${selectedDifficulty === difficulty ? 'bg-accent text-primary' : 'border-primary/30 text-primary'}`}
+                  className={`cursor-pointer shrink-0 ${selectedDifficulty === difficulty ? 'bg-accent text-primary font-bold' : 'border-primary/30 text-primary'}`}
                   onClick={() => setSelectedDifficulty(difficulty)}
                   data-testid={`badge-difficulty-${difficulty.toLowerCase()}`}
+                  role="button"
+                  tabIndex={0}
+                  aria-pressed={selectedDifficulty === difficulty}
+                  onKeyDown={(e) => e.key === 'Enter' && setSelectedDifficulty(difficulty)}
                 >
                   {difficulty}
                 </Badge>

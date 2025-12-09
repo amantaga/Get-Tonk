@@ -225,8 +225,9 @@ export default function WorkoutDetailPage() {
                   onClick={handleCancelWorkout}
                   className="text-white hover:bg-white/10"
                   data-testid="button-cancel-workout"
+                  aria-label="Cancel workout and go back"
                 >
-                  <ArrowLeft className="h-5 w-5" />
+                  <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                 </Button>
                 <div>
                   <h1 className="font-semibold text-accent" data-testid="text-workout-name">
@@ -236,8 +237,8 @@ export default function WorkoutDetailPage() {
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <Badge variant="outline" className="gap-1 tabular-nums border-accent text-accent">
-                  <Timer className="h-3 w-3" />
+                <Badge variant="outline" className="gap-1 tabular-nums border-accent text-accent" aria-label={`Elapsed time: ${formatTime(elapsedTime)}`}>
+                  <Timer className="h-3 w-3" aria-hidden="true" />
                   {formatTime(elapsedTime)}
                 </Badge>
               </div>
@@ -267,8 +268,9 @@ export default function WorkoutDetailPage() {
               }
               className="border-primary/30"
               data-testid="button-prev-exercise"
+              aria-label="Previous exercise"
             >
-              <ChevronLeft className="h-5 w-5" />
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </Button>
             <div className="text-center flex-1">
               <p className="text-sm text-muted-foreground">
@@ -293,8 +295,9 @@ export default function WorkoutDetailPage() {
               }
               className="border-primary/30"
               data-testid="button-next-exercise"
+              aria-label="Next exercise"
             >
-              <ChevronRight className="h-5 w-5" />
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
             </Button>
           </div>
 
@@ -350,7 +353,7 @@ export default function WorkoutDetailPage() {
               onClick={handleCancelWorkout}
               data-testid="button-cancel-session"
             >
-              <RotateCcw className="h-4 w-4" />
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
               Cancel
             </Button>
             <Button
@@ -359,7 +362,7 @@ export default function WorkoutDetailPage() {
               disabled={completeSessionMutation.isPending}
               data-testid="button-finish-workout"
             >
-              <Check className="h-4 w-4" />
+              <Check className="h-4 w-4" aria-hidden="true" />
               Finish Workout
             </Button>
           </div>

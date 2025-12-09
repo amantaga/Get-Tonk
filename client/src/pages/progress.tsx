@@ -101,7 +101,7 @@ export default function ProgressPage() {
         <Card className="border-primary/20">
           <CardHeader className="pb-2">
             <CardTitle className="text-lg flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-primary" />
+              <TrendingUp className="h-5 w-5 text-primary" aria-hidden="true" />
               Workout History
             </CardTitle>
           </CardHeader>

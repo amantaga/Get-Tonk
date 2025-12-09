@@ -14,27 +14,33 @@ interface StatCardProps {
 
 export function StatCard({ label, value, icon: Icon, trend, testId }: StatCardProps) {
   return (
-    <Card className="p-4 border-primary/20 bg-card shadow-sm" data-testid={testId}>
+    <Card 
+      className="p-4 border-primary/20 bg-card shadow-sm" 
+      data-testid={testId}
+      role="group"
+      aria-label={`${label}: ${value}`}
+    >
       <div className="flex items-center justify-between gap-3">
-        <div className="space-y-1">
-          <p className="text-xs uppercase tracking-wide text-primary/70 font-semibold">
+        <dl className="space-y-1">
+          <dt className="text-xs uppercase tracking-wide text-primary/70 font-semibold">
             {label}
-          </p>
-          <p className="text-2xl font-extrabold tabular-nums text-primary" data-testid={`${testId}-value`}>
+          </dt>
+          <dd className="text-2xl font-extrabold tabular-nums text-primary" data-testid={`${testId}-value`}>
             {value}
-          </p>
+          </dd>
           {trend && (
-            <p
+            <dd
               className={`text-xs font-semibold ${
                 trend.positive ? "text-primary" : "text-destructive"
               }`}
+              aria-label={`${trend.positive ? "Increased" : "Decreased"} by ${trend.value}% from last week`}
             >
               {trend.positive ? "+" : ""}{trend.value}% from last week
-            </p>
+            </dd>
           )}
-        </div>
+        </dl>
         {Icon && (
-          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent">
+          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent" aria-hidden="true">
             <Icon className="h-6 w-6 text-primary" />
           </div>
         )}

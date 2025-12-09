@@ -48,7 +48,7 @@ export function AppSidebar() {
       <SidebarHeader className="p-4">
         <Link href="/" data-testid="link-home">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent" aria-hidden="true">
               <Activity className="h-6 w-6 text-primary" />
             </div>
             <div>
@@ -71,11 +71,12 @@ export function AppSidebar() {
                     <SidebarMenuButton
                       asChild
                       isActive={isActive}
-                      className={`text-white/80 hover:text-white hover:bg-white/10 ${isActive ? 'bg-accent text-primary font-semibold hover:bg-accent hover:text-primary' : ''}`}
+                      className={`text-white/80 hover:text-white hover:bg-white/10 ${isActive ? 'bg-accent text-primary font-bold hover:bg-accent hover:text-primary' : ''}`}
                       data-testid={`link-nav-${item.title.toLowerCase().replace(' ', '-')}`}
+                      aria-current={isActive ? "page" : undefined}
                     >
                       <Link href={item.url}>
-                        <item.icon className="h-5 w-5" />
+                        <item.icon className="h-5 w-5" aria-hidden="true" />
                         <span>{item.title}</span>
                       </Link>
                     </SidebarMenuButton>
@@ -95,11 +96,12 @@ export function AppSidebar() {
                   <SidebarMenuButton
                     asChild
                     isActive={location === "/admin"}
-                    className={`text-white/80 hover:text-white hover:bg-white/10 ${location === "/admin" ? 'bg-accent text-primary font-semibold hover:bg-accent hover:text-primary' : ''}`}
+                    className={`text-white/80 hover:text-white hover:bg-white/10 ${location === "/admin" ? 'bg-accent text-primary font-bold hover:bg-accent hover:text-primary' : ''}`}
                     data-testid="link-nav-admin"
+                    aria-current={location === "/admin" ? "page" : undefined}
                   >
                     <Link href="/admin">
-                      <ShieldCheck className="h-5 w-5" />
+                      <ShieldCheck className="h-5 w-5" aria-hidden="true" />
                       <span>Admin Dashboard</span>
                     </Link>
                   </SidebarMenuButton>

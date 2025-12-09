@@ -6,7 +6,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-primary">
       <header className="flex items-center justify-between p-6 max-w-7xl mx-auto">
         <div className="flex items-center gap-3">
-          <Dumbbell className="h-8 w-8 text-accent" />
+          <Dumbbell className="h-8 w-8 text-accent" aria-hidden="true" />
           <div>
             <span className="text-2xl font-bold tracking-tight text-accent">GetTonk</span>
             <span className="text-xs text-white/60 block">by AmanFit</span>
@@ -23,12 +23,10 @@ export default function LandingPage() {
       </header>
 
       <main className="max-w-7xl mx-auto px-6">
-        <section className="py-24 md:py-32">
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-accent leading-tight">
-            Get Tonk.
-          </h1>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-white leading-tight mb-8">
-            No Excuses.
+        <section className="py-24 md:py-32" aria-labelledby="hero-heading">
+          <h1 id="hero-heading" className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight leading-tight">
+            <span className="text-accent block">Get Tonk.</span>
+            <span className="text-white block mb-8">No Excuses.</span>
           </h1>
           <p className="text-xl md:text-2xl text-white/80 max-w-2xl mb-12">
             Track workouts, monitor progress, and reach your goals. 
@@ -41,7 +39,7 @@ export default function LandingPage() {
             data-testid="button-get-started"
           >
             <a href="/api/login" className="flex items-center gap-2">
-              Get Started <ArrowRight className="h-5 w-5" />
+              Get Started <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </a>
           </Button>
         </section>
@@ -98,7 +96,7 @@ export default function LandingPage() {
             data-testid="button-sign-up"
           >
             <a href="/api/login" className="flex items-center gap-2">
-              Create Free Account <ArrowRight className="h-5 w-5" />
+              Create Free Account <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </a>
           </Button>
         </section>
