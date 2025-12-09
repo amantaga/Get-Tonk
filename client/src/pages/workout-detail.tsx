@@ -256,7 +256,7 @@ export default function WorkoutDetailPage() {
         </div>
 
         <div className="flex-1 max-w-3xl mx-auto w-full px-4 py-6">
-          <div className="mb-6 flex items-center justify-between gap-4">
+          <div className="mb-4 sm:mb-6 flex items-center justify-between gap-2 sm:gap-4">
             <Button
               variant="outline"
               size="icon"
@@ -266,22 +266,22 @@ export default function WorkoutDetailPage() {
                   prev ? { ...prev, currentExerciseIndex: prev.currentExerciseIndex - 1 } : prev
                 )
               }
-              className="border-primary/30"
+              className="border-primary/30 h-11 w-11 sm:h-10 sm:w-10"
               data-testid="button-prev-exercise"
               aria-label="Previous exercise"
             >
               <ChevronLeft className="h-5 w-5" aria-hidden="true" />
             </Button>
-            <div className="text-center flex-1">
-              <p className="text-sm text-muted-foreground">
+            <div className="text-center flex-1 min-w-0">
+              <p className="text-xs sm:text-sm text-muted-foreground">
                 Exercise {recordState.currentExerciseIndex + 1} of {exercises.length}
               </p>
-              <h2 className="text-2xl font-bold" data-testid="text-current-exercise">
+              <h2 className="text-xl sm:text-2xl font-bold truncate" data-testid="text-current-exercise">
                 {currentExercise.name}
               </h2>
-              <p className="text-sm text-muted-foreground mt-1">
+              <p className="text-xs sm:text-sm text-muted-foreground mt-1">
                 {currentExercise.sets} sets × {currentExercise.reps} reps
-                {currentExercise.equipment && ` • ${currentExercise.equipment}`}
+                {currentExercise.equipment && <span className="hidden sm:inline"> • {currentExercise.equipment}</span>}
               </p>
             </div>
             <Button
@@ -293,7 +293,7 @@ export default function WorkoutDetailPage() {
                   prev ? { ...prev, currentExerciseIndex: prev.currentExerciseIndex + 1 } : prev
                 )
               }
-              className="border-primary/30"
+              className="border-primary/30 h-11 w-11 sm:h-10 sm:w-10"
               data-testid="button-next-exercise"
               aria-label="Next exercise"
             >
@@ -345,24 +345,27 @@ export default function WorkoutDetailPage() {
           )}
         </div>
 
-        <div className="sticky bottom-0 bg-background border-t p-4">
-          <div className="max-w-3xl mx-auto flex gap-3">
+        <div className="sticky bottom-0 bg-background border-t p-3 sm:p-4 safe-area-inset-bottom">
+          <div className="max-w-3xl mx-auto flex gap-2 sm:gap-3">
             <Button
               variant="outline"
-              className="flex-1 gap-2 border-primary/30"
+              size="lg"
+              className="flex-1 gap-2 border-primary/30 h-12 sm:h-11"
               onClick={handleCancelWorkout}
               data-testid="button-cancel-session"
+              aria-label="Cancel workout"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Cancel
+              <span className="hidden sm:inline">Cancel</span>
             </Button>
             <Button
-              className="flex-1 gap-2 bg-accent text-primary hover:bg-accent/90"
+              size="lg"
+              className="flex-[2] gap-2 bg-accent text-primary hover:bg-accent/90 h-12 sm:h-11 font-bold"
               onClick={handleFinishWorkout}
               disabled={completeSessionMutation.isPending}
               data-testid="button-finish-workout"
             >
-              <Check className="h-4 w-4" aria-hidden="true" />
+              <Check className="h-5 w-5" aria-hidden="true" />
               Finish Workout
             </Button>
           </div>

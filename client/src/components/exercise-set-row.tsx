@@ -28,12 +28,12 @@ export function ExerciseSetRow({
 }: ExerciseSetRowProps) {
   return (
     <div
-      className={`flex items-center gap-3 p-4 rounded-lg border transition-colors ${
+      className={`flex items-center gap-2 sm:gap-3 p-3 sm:p-4 rounded-lg border transition-colors ${
         completed ? "bg-primary/5 border-primary/20" : "bg-card"
       }`}
       data-testid={testId}
     >
-      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-muted text-sm font-semibold">
+      <div className="flex h-8 w-8 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full bg-muted text-sm font-semibold">
         {setNumber}
       </div>
       
@@ -74,11 +74,11 @@ export function ExerciseSetRow({
         </div>
       </div>
       
-      <div className="flex flex-col items-center gap-1">
+      <div className="flex flex-col items-center gap-1 shrink-0">
         <Checkbox
           checked={completed}
           onCheckedChange={onCompletedChange}
-          className="h-6 w-6"
+          className="h-7 w-7 sm:h-6 sm:w-6"
           data-testid={`${testId}-complete`}
         />
         <span className="text-xs text-muted-foreground">Done</span>
