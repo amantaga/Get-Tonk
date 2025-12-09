@@ -4,15 +4,18 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { WorkoutCard } from "@/components/workout-card";
 import { EmptyState } from "@/components/empty-state";
-import { Search, Dumbbell, Filter } from "lucide-react";
-import type { Workout } from "@shared/schema";
+import { useAuth } from "@/hooks/useAuth";
+import { Search, Dumbbell, Filter, Star } from "lucide-react";
+import type { Workout, UserWorkoutPlan } from "@shared/schema";
 
 const categories = ["All", "Strength", "Cardio", "HIIT", "Flexibility"];
 const difficulties = ["All", "Beginner", "Intermediate", "Advanced"];
 
 export default function WorkoutsPage() {
+  const { isAuthenticated } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedDifficulty, setSelectedDifficulty] = useState("All");
@@ -20,6 +23,21 @@ export default function WorkoutsPage() {
   const { data: workouts = [], isLoading } = useQuery<Workout[]>({
     queryKey: ["/api/workouts"],
   });
+
+  const { data: assignedPlans = [] } = useQuery<UserWorkoutPlan[]>({
+    queryKey: ["/api/user-workout-plans"],
+    enabled: isAuthenticated,
+  });
+
+  const assignedWorkouts = useMemo(() => {
+    return assignedPlans
+      .filter((plan) => plan.active)
+      .map((plan) => ({
+        ...plan,
+        workout: workouts.find((w) => w.id === plan.workoutId),
+      }))
+      .filter((plan) => plan.workout);
+  }, [assignedPlans, workouts]);
 
   const filteredWorkouts = useMemo(() => {
     return workouts.filter((workout) => {
@@ -108,7 +126,32 @@ export default function WorkoutsPage() {
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 md:px-8 py-8">
+      <div className="max-w-6xl mx-auto px-4 md:px-8 py-8 space-y-8">
+        {isAuthenticated && assignedWorkouts.length > 0 && (
+          <Card className="border-accent/30 bg-accent/5">
+            <CardHeader className="pb-4">
+              <CardTitle className="flex items-center gap-2 text-primary">
+                <Star className="h-5 w-5 text-accent fill-accent" aria-hidden="true" />
+                Your Assigned Workouts
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {assignedWorkouts.map((plan) => (
+                  <div key={plan.id} className="relative" data-testid={`assigned-workout-${plan.id}`}>
+                    {plan.scheduledDay && (
+                      <Badge className="absolute -top-2 -right-2 z-10 bg-primary text-white">
+                        {plan.scheduledDay}
+                      </Badge>
+                    )}
+                    <WorkoutCard workout={plan.workout!} />
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {isLoading ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (

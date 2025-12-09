@@ -1,9 +1,10 @@
-import { useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -14,8 +15,24 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Users, Dumbbell, TrendingUp, ShieldCheck } from "lucide-react";
-import type { User, WorkoutSession } from "@shared/schema";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Users, Dumbbell, ShieldCheck, Plus, ClipboardList, Trash2 } from "lucide-react";
+import { Link } from "wouter";
+import { queryClient, apiRequest } from "@/lib/queryClient";
+import type { User, WorkoutSession, Workout, UserWorkoutPlan } from "@shared/schema";
 
 function UserSessionsCard({ userId }: { userId: string }) {
   const { data: sessions = [] } = useQuery<WorkoutSession[]>({
@@ -29,6 +46,143 @@ function UserSessionsCard({ userId }: { userId: string }) {
       <span className="font-semibold">{completedSessions.length}</span>
       <span className="text-muted-foreground"> workouts</span>
     </div>
+  );
+}
+
+function AssignWorkoutDialog({ user, workouts }: { user: User; workouts: Workout[] }) {
+  const { toast } = useToast();
+  const [open, setOpen] = useState(false);
+  const [selectedWorkout, setSelectedWorkout] = useState<string>("");
+  const [selectedDay, setSelectedDay] = useState<string>("");
+
+  const { data: assignedPlans = [] } = useQuery<UserWorkoutPlan[]>({
+    queryKey: ["/api/admin/users", user.id, "workout-plans"],
+    enabled: open,
+  });
+
+  const assignMutation = useMutation({
+    mutationFn: async () => {
+      await apiRequest("POST", `/api/admin/users/${user.id}/workout-plans`, {
+        workoutId: selectedWorkout,
+        scheduledDay: selectedDay || null,
+        active: true,
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users", user.id, "workout-plans"] });
+      toast({ title: "Workout assigned", description: `Workout assigned to ${user.firstName || user.email}` });
+      setSelectedWorkout("");
+      setSelectedDay("");
+    },
+    onError: () => {
+      toast({ title: "Error", description: "Failed to assign workout", variant: "destructive" });
+    },
+  });
+
+  const removeMutation = useMutation({
+    mutationFn: async (planId: string) => {
+      await apiRequest("DELETE", `/api/admin/users/${user.id}/workout-plans/${planId}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users", user.id, "workout-plans"] });
+      toast({ title: "Workout removed" });
+    },
+  });
+
+  const getWorkoutName = (workoutId: string) => {
+    return workouts.find((w) => w.id === workoutId)?.name || "Unknown";
+  };
+
+  const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm" className="gap-1" data-testid={`button-assign-workout-${user.id}`}>
+          <ClipboardList className="h-4 w-4" aria-hidden="true" />
+          Assign
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="max-w-lg">
+        <DialogHeader>
+          <DialogTitle>Assign Workouts to {user.firstName || user.email}</DialogTitle>
+        </DialogHeader>
+        <div className="space-y-4">
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Select Workout</label>
+            <Select value={selectedWorkout} onValueChange={setSelectedWorkout}>
+              <SelectTrigger data-testid="select-workout-assign">
+                <SelectValue placeholder="Choose a workout..." />
+              </SelectTrigger>
+              <SelectContent>
+                {workouts.map((workout) => (
+                  <SelectItem key={workout.id} value={workout.id}>
+                    {workout.name} ({workout.category})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm font-medium">Scheduled Day (optional)</label>
+            <Select value={selectedDay} onValueChange={setSelectedDay}>
+              <SelectTrigger data-testid="select-day-assign">
+                <SelectValue placeholder="Any day" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="any">Any day</SelectItem>
+                {days.map((day) => (
+                  <SelectItem key={day} value={day}>
+                    {day}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <Button
+            onClick={() => assignMutation.mutate()}
+            disabled={!selectedWorkout || assignMutation.isPending}
+            className="w-full"
+            data-testid="button-confirm-assign"
+          >
+            {assignMutation.isPending ? "Assigning..." : "Assign Workout"}
+          </Button>
+
+          {assignedPlans.length > 0 && (
+            <div className="pt-4 border-t">
+              <h4 className="text-sm font-medium mb-2">Currently Assigned ({assignedPlans.length})</h4>
+              <div className="space-y-2">
+                {assignedPlans.map((plan) => (
+                  <div
+                    key={plan.id}
+                    className="flex items-center justify-between p-2 bg-muted/50 rounded"
+                    data-testid={`assigned-plan-${plan.id}`}
+                  >
+                    <div>
+                      <div className="font-medium text-sm">{getWorkoutName(plan.workoutId)}</div>
+                      {plan.scheduledDay && (
+                        <div className="text-xs text-muted-foreground">{plan.scheduledDay}</div>
+                      )}
+                    </div>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => removeMutation.mutate(plan.id)}
+                      aria-label="Remove workout assignment"
+                      data-testid={`button-remove-plan-${plan.id}`}
+                    >
+                      <Trash2 className="h-4 w-4 text-destructive" aria-hidden="true" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -51,6 +205,11 @@ export default function AdminPage() {
 
   const { data: users = [], isLoading } = useQuery<User[]>({
     queryKey: ["/api/admin/users"],
+    enabled: isAuthenticated && currentUser?.role === "admin",
+  });
+
+  const { data: workouts = [] } = useQuery<Workout[]>({
+    queryKey: ["/api/workouts"],
     enabled: isAuthenticated && currentUser?.role === "admin",
   });
 
@@ -102,8 +261,18 @@ export default function AdminPage() {
     <div className="min-h-screen" data-testid="page-admin">
       <div className="bg-primary">
         <div className="max-w-6xl mx-auto px-4 md:px-8 py-12">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-accent mb-2">Admin Dashboard</h1>
-          <p className="text-white/70 text-lg">Manage users and view their fitness progress</p>
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <h1 className="text-4xl md:text-5xl font-extrabold text-accent mb-2">Admin Dashboard</h1>
+              <p className="text-white/70 text-lg">Manage users and assign workouts</p>
+            </div>
+            <Link href="/admin/workout-builder">
+              <Button className="bg-accent text-primary hover:bg-accent/90 gap-2" data-testid="button-workout-builder">
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                Build Workout
+              </Button>
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -175,6 +344,7 @@ export default function AdminPage() {
                   <TableHead>Goal</TableHead>
                   <TableHead>Activity</TableHead>
                   <TableHead>Joined</TableHead>
+                  <TableHead>Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -217,11 +387,14 @@ export default function AdminPage() {
                         ? new Date(user.createdAt).toLocaleDateString()
                         : "—"}
                     </TableCell>
+                    <TableCell>
+                      <AssignWorkoutDialog user={user} workouts={workouts} />
+                    </TableCell>
                   </TableRow>
                 ))}
                 {users.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
+                    <TableCell colSpan={7} className="text-center py-8 text-muted-foreground">
                       No users found
                     </TableCell>
                   </TableRow>

@@ -15,6 +15,7 @@ import WorkoutDetailPage from "@/pages/workout-detail";
 import MealsPage from "@/pages/meals";
 import ProgressPage from "@/pages/progress";
 import AdminPage from "@/pages/admin";
+import AdminWorkoutBuilderPage from "@/pages/admin-workout-builder";
 import NotFound from "@/pages/not-found";
 
 function AuthenticatedRouter() {
@@ -26,6 +27,7 @@ function AuthenticatedRouter() {
       <Route path="/meals" component={MealsPage} />
       <Route path="/progress" component={ProgressPage} />
       <Route path="/admin" component={AdminPage} />
+      <Route path="/admin/workout-builder" component={AdminWorkoutBuilderPage} />
       <Route component={NotFound} />
     </Switch>
   );

@@ -441,5 +441,39 @@ export async function registerRoutes(
     }
   });
 
+  // Admin workout assignment routes
+  app.get("/api/admin/users/:id/workout-plans", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const plans = await storage.getUserWorkoutPlans(req.params.id);
+      res.json(plans);
+    } catch (error) {
+      console.error("Error fetching user workout plans:", error);
+      res.status(500).json({ message: "Failed to fetch user workout plans" });
+    }
+  });
+
+  app.post("/api/admin/users/:id/workout-plans", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const plan = await storage.createUserWorkoutPlan({
+        ...req.body,
+        userId: req.params.id,
+      });
+      res.status(201).json(plan);
+    } catch (error) {
+      console.error("Error assigning workout to user:", error);
+      res.status(500).json({ message: "Failed to assign workout to user" });
+    }
+  });
+
+  app.delete("/api/admin/users/:userId/workout-plans/:planId", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      await storage.deleteUserWorkoutPlan(req.params.planId);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error removing workout assignment:", error);
+      res.status(500).json({ message: "Failed to remove workout assignment" });
+    }
+  });
+
   return httpServer;
 }

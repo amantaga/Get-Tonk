@@ -87,6 +87,7 @@ export interface IStorage {
   // User Workout Plans
   getUserWorkoutPlans(userId: string): Promise<UserWorkoutPlan[]>;
   createUserWorkoutPlan(plan: InsertUserWorkoutPlan): Promise<UserWorkoutPlan>;
+  deleteUserWorkoutPlan(id: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -330,6 +331,10 @@ export class DatabaseStorage implements IStorage {
   async createUserWorkoutPlan(plan: InsertUserWorkoutPlan): Promise<UserWorkoutPlan> {
     const [newPlan] = await db.insert(userWorkoutPlans).values(plan).returning();
     return newPlan;
+  }
+
+  async deleteUserWorkoutPlan(id: string): Promise<void> {
+    await db.delete(userWorkoutPlans).where(eq(userWorkoutPlans.id, id));
   }
 }
 
