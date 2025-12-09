@@ -198,6 +198,51 @@ export async function registerRoutes(
     }
   });
 
+  app.patch("/api/workouts/:id", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const updated = await storage.updateWorkout(req.params.id, req.body);
+      if (!updated) {
+        return res.status(404).json({ error: "Workout not found" });
+      }
+      res.json(updated);
+    } catch (error) {
+      console.error("Error updating workout:", error);
+      res.status(500).json({ message: "Failed to update workout" });
+    }
+  });
+
+  app.delete("/api/workouts/:id", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      await storage.deleteWorkout(req.params.id);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting workout:", error);
+      res.status(500).json({ message: "Failed to delete workout" });
+    }
+  });
+
+  // Get workout assignments
+  app.get("/api/workouts/:id/assignments", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const assignments = await storage.getWorkoutAssignments(req.params.id);
+      res.json(assignments);
+    } catch (error) {
+      console.error("Error fetching workout assignments:", error);
+      res.status(500).json({ message: "Failed to fetch workout assignments" });
+    }
+  });
+
+  // Get all workout assignments (admin only)
+  app.get("/api/admin/workout-assignments", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const assignments = await storage.getAllUserWorkoutPlans();
+      res.json(assignments);
+    } catch (error) {
+      console.error("Error fetching all workout assignments:", error);
+      res.status(500).json({ message: "Failed to fetch workout assignments" });
+    }
+  });
+
   // Exercises routes
   app.get("/api/workouts/:id/exercises", async (req, res) => {
     try {
@@ -216,6 +261,29 @@ export async function registerRoutes(
     } catch (error) {
       console.error("Error creating exercise:", error);
       res.status(500).json({ message: "Failed to create exercise" });
+    }
+  });
+
+  app.patch("/api/exercises/:id", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const updated = await storage.updateExercise(req.params.id, req.body);
+      if (!updated) {
+        return res.status(404).json({ error: "Exercise not found" });
+      }
+      res.json(updated);
+    } catch (error) {
+      console.error("Error updating exercise:", error);
+      res.status(500).json({ message: "Failed to update exercise" });
+    }
+  });
+
+  app.delete("/api/exercises/:id", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      await storage.deleteExercise(req.params.id);
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error deleting exercise:", error);
+      res.status(500).json({ message: "Failed to delete exercise" });
     }
   });
 

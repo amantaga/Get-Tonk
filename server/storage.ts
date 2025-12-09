@@ -55,10 +55,14 @@ export interface IStorage {
   getWorkouts(): Promise<Workout[]>;
   getWorkout(id: string): Promise<Workout | undefined>;
   createWorkout(workout: InsertWorkout): Promise<Workout>;
+  updateWorkout(id: string, workout: Partial<InsertWorkout>): Promise<Workout | undefined>;
+  deleteWorkout(id: string): Promise<void>;
 
   // Exercises
   getExercises(workoutId: string): Promise<Exercise[]>;
   createExercise(exercise: InsertExercise): Promise<Exercise>;
+  updateExercise(id: string, exercise: Partial<InsertExercise>): Promise<Exercise | undefined>;
+  deleteExercise(id: string): Promise<void>;
 
   // Workout Sessions
   getSessions(userId?: string): Promise<WorkoutSession[]>;
@@ -86,6 +90,8 @@ export interface IStorage {
 
   // User Workout Plans
   getUserWorkoutPlans(userId: string): Promise<UserWorkoutPlan[]>;
+  getAllUserWorkoutPlans(): Promise<UserWorkoutPlan[]>;
+  getWorkoutAssignments(workoutId: string): Promise<UserWorkoutPlan[]>;
   createUserWorkoutPlan(plan: InsertUserWorkoutPlan): Promise<UserWorkoutPlan>;
   deleteUserWorkoutPlan(id: string): Promise<void>;
 }
@@ -184,6 +190,21 @@ export class DatabaseStorage implements IStorage {
     return newWorkout;
   }
 
+  async updateWorkout(id: string, updates: Partial<InsertWorkout>): Promise<Workout | undefined> {
+    const [workout] = await db
+      .update(workouts)
+      .set(updates)
+      .where(eq(workouts.id, id))
+      .returning();
+    return workout;
+  }
+
+  async deleteWorkout(id: string): Promise<void> {
+    await db.delete(exercises).where(eq(exercises.workoutId, id));
+    await db.delete(userWorkoutPlans).where(eq(userWorkoutPlans.workoutId, id));
+    await db.delete(workouts).where(eq(workouts.id, id));
+  }
+
   // Exercises
   async getExercises(workoutId: string): Promise<Exercise[]> {
     return await db
@@ -196,6 +217,19 @@ export class DatabaseStorage implements IStorage {
   async createExercise(exercise: InsertExercise): Promise<Exercise> {
     const [newExercise] = await db.insert(exercises).values(exercise).returning();
     return newExercise;
+  }
+
+  async updateExercise(id: string, updates: Partial<InsertExercise>): Promise<Exercise | undefined> {
+    const [exercise] = await db
+      .update(exercises)
+      .set(updates)
+      .where(eq(exercises.id, id))
+      .returning();
+    return exercise;
+  }
+
+  async deleteExercise(id: string): Promise<void> {
+    await db.delete(exercises).where(eq(exercises.id, id));
   }
 
   // Workout Sessions
@@ -326,6 +360,14 @@ export class DatabaseStorage implements IStorage {
   // User Workout Plans
   async getUserWorkoutPlans(userId: string): Promise<UserWorkoutPlan[]> {
     return await db.select().from(userWorkoutPlans).where(eq(userWorkoutPlans.userId, userId));
+  }
+
+  async getAllUserWorkoutPlans(): Promise<UserWorkoutPlan[]> {
+    return await db.select().from(userWorkoutPlans);
+  }
+
+  async getWorkoutAssignments(workoutId: string): Promise<UserWorkoutPlan[]> {
+    return await db.select().from(userWorkoutPlans).where(eq(userWorkoutPlans.workoutId, workoutId));
   }
 
   async createUserWorkoutPlan(plan: InsertUserWorkoutPlan): Promise<UserWorkoutPlan> {
