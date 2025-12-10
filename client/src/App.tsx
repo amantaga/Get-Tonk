@@ -55,8 +55,8 @@ function AuthenticatedApp() {
       <div className="flex min-h-screen w-full">
         <AppSidebar />
         <SidebarInset className="flex flex-col flex-1">
-          <header className="sticky top-0 z-50 flex h-14 items-center justify-between gap-4 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 px-4">
-            <SidebarTrigger data-testid="button-sidebar-toggle" aria-label="Toggle sidebar navigation" />
+          <header className="sticky top-0 z-50 flex h-14 items-center justify-between gap-4 border-b border-primary/20 bg-primary px-4">
+            <SidebarTrigger data-testid="button-sidebar-toggle" aria-label="Toggle sidebar navigation" className="text-white hover:bg-white/10 hover:text-accent" />
             <ThemeToggle />
           </header>
           <main className="flex-1 overflow-auto">
